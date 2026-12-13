@@ -1,0 +1,15 @@
+Build a modern, fast-paced arcade Brick Breaker game called "BrickMania GridBreaker" with responsive controls and smooth animations.
+
+Core Gameplay & Mechanics:
+- Grid-based brick layout with multiple levels/stages, where bricks can have different hit points (durability), colors, and point values.
+- Smooth paddle movement using Arrow keys / WASD (plus mouse or touch support if played on web/canvas).
+- Realistic ball physics with wall/paddle bounce angles, speed progression, and Game Over / Life system.
+
+Power-Ups & Special Abilities:
+- Multi-ball / Extra Ball drop from destroyed bricks (with clear visual feedback).
+- Timed special abilities/power-ups (such as a special power ball, laser/wide paddle, or board-clear ability) with cooldown indicators.
+- Pause/Resume, Restart, Mute/Unmute audio toggle, and a clean Main Menu / Level Select screen.
+
+Code Quality & Structure:
+- Clean, modular, well-commented code with clear state management, score tracking, and high-score persistence.
+- Include clear setup/run instructions in a README.
