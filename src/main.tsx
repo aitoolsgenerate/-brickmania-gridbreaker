@@ -74,6 +74,7 @@ try {
     rootElement.id = 'root';
     document.body.appendChild(rootElement);
   }
+  rootElement.setAttribute('data-mounted', 'true');
 
   createRoot(rootElement).render(
     <ErrorBoundary>

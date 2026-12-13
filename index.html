@@ -13,8 +13,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body style="background-color: #060709; color: #f4f4f5;" class="bg-[#060709] text-zinc-100 antialiased selection:bg-orange-500/30">
-    <div id="root"></div>
+  <body style="margin: 0; min-height: 100vh; width: 100%; background-color: #060709; color: #f4f4f5;" class="bg-[#060709] text-zinc-100 antialiased selection:bg-orange-500/30">
+    <div id="root" style="min-height: 100vh; width: 100%;"></div>
+    <noscript>
+      <div style="padding: 24px; text-align: center; font-family: system-ui, sans-serif; color: #fca5a5;">
+        JavaScript is required to run Brick Mania – Grid Breaker.
+      </div>
+    </noscript>
+    <script>
+      window.setTimeout(function () {
+        var root = document.getElementById('root');
+        if (root && root.getAttribute('data-mounted') !== 'true' && root.childElementCount === 0) {
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif;">' +
+            '<div style="max-width:440px;width:100%;background:#0e1117;border:1px solid #f97316;border-radius:16px;padding:24px;color:#f4f4f5;">' +
+            '<h1 style="margin:0 0 8px 0;font-size:20px;color:#fb923c;">Brick Mania Failed to Load</h1>' +
+            '<p style="margin:0;font-size:14px;color:#d4d4d8;line-height:1.5;">The application bundle did not start. Ensure the site is deployed from the built <code>dist/</code> folder with <code>base: "/-brickmania-gridbreaker/"</code>.</p>' +
+            '<button onclick="window.location.reload()" style="margin-top:16px;padding:10px 18px;border:none;border-radius:10px;background:#f97316;color:#fff;font-weight:600;cursor:pointer;">Reload Page</button>' +
+            '</div></div>';
+        }
+      }, 3500);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -63,6 +63,7 @@ export function GameView({
 
   const [leftPressed, setLeftPressed] = useState(false);
   const [rightPressed, setRightPressed] = useState(false);
+  const [canvasError, setCanvasError] = useState<string | null>(null);
 
   const [hud, setHud] = useState<GameHudSnapshot>(() => ({
     score: 0,
@@ -129,14 +130,31 @@ export function GameView({
   useEffect(() => {
     const canvas = canvasRef.current;
     const engine = engineRef.current;
-    if (!canvas || !engine) return;
+    if (!canvas || !engine) {
+      setCanvasError('Game canvas failed to mount.');
+      return;
+    }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = CANVAS_WIDTH * dpr;
-    canvas.height = CANVAS_HEIGHT * dpr;
+    canvas.width = Math.max(1, Math.round(CANVAS_WIDTH * dpr));
+    canvas.height = Math.max(1, Math.round(CANVAS_HEIGHT * dpr));
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      setCanvasError('2D Canvas rendering context is unavailable on this browser.');
+      return;
+    }
+
+    setCanvasError(null);
+
+    // Draw initial frame synchronously so bricks & paddle are visible immediately
+    try {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      engine.render(ctx, settingsRef.current);
+    } catch (err) {
+      setCanvasError(err instanceof Error ? err.message : 'Initial render error.');
+      return;
+    }
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -146,17 +164,24 @@ export function GameView({
       const dt = (now - lastTime) / 1000;
       lastTime = now;
 
-      if (screenRef.current === 'PLAYING') {
-        engine.update(dt, inputRef.current, settingsRef.current);
-      }
+      try {
+        if (screenRef.current === 'PLAYING') {
+          engine.update(dt, inputRef.current, settingsRef.current);
+        }
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      engine.render(ctx, settingsRef.current);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        engine.render(ctx, settingsRef.current);
 
-      hudTick += dt;
-      if (hudTick >= 0.08) {
-        hudTick = 0;
-        setHud(engine.getHudSnapshot());
+        hudTick += dt;
+        if (hudTick >= 0.08) {
+          hudTick = 0;
+          setHud(engine.getHudSnapshot());
+        }
+      } catch (err) {
+        setCanvasError(
+          err instanceof Error ? err.message : 'Game loop encountered an error.'
+        );
+        return;
       }
 
       rafId = requestAnimationFrame(frame);
@@ -475,18 +500,37 @@ export function GameView({
           onPointerMove={handleArenaPointerMove}
           onPointerUp={handleArenaPointerUp}
           onPointerCancel={handleArenaPointerUp}
-          className="relative h-full w-full lg:w-auto flex items-center justify-center min-h-0 touch-none-select"
+          className="relative h-full min-h-[260px] w-full lg:w-auto flex items-center justify-center touch-none-select"
         >
           <canvas
             ref={canvasRef}
             width={CANVAS_WIDTH}
             height={CANVAS_HEIGHT}
             style={{ aspectRatio: '3 / 4' }}
-            className="max-h-full max-w-full w-auto h-auto rounded-lg shadow-2xl shadow-black/80 touch-none-select cursor-crosshair block"
+            className="max-h-full max-w-full w-auto h-auto rounded-lg border border-zinc-800/80 shadow-2xl shadow-black/80 touch-none-select cursor-crosshair block"
           />
 
+          {canvasError && (
+            <div
+              role="alert"
+              className="absolute inset-4 bg-[#0E1117]/95 border border-red-700/70 rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-3 z-20"
+            >
+              <div className="font-display text-lg font-bold text-red-400">
+                Display Error
+              </div>
+              <p className="text-xs text-zinc-300 max-w-xs">{canvasError}</p>
+              <button
+                type="button"
+                onClick={onExitToMenu}
+                className="min-h-[40px] px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-xs font-semibold cursor-pointer"
+              >
+                Return to Menu
+              </button>
+            </div>
+          )}
+
           {/* Launch prompt badge on canvas bottom when ball rests on paddle */}
-          {screen === 'PLAYING' && hud.waitingLaunch && (
+          {!canvasError && screen === 'PLAYING' && hud.waitingLaunch && (
             <div className="pointer-events-none absolute bottom-[14%] inset-x-0 flex justify-center">
               <div className="px-3.5 py-1.5 rounded-lg bg-black/75 border border-orange-500/50 text-xs font-semibold text-orange-300 tracking-wide">
                 Drag Finger to Aim · Tap START to Launch

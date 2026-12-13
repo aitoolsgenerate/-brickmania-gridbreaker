@@ -12,10 +12,13 @@
   html,
   body,
   #root {
-    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     padding: 0;
     background-color: #060709;
+    color: #f4f4f5;
     font-family: var(--font-sans);
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
