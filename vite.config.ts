@@ -4,11 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default {
-  base: '/-brickmania-gridbreaker/',
-}
-  return {
-    plugins: [
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  // Repository 
+  base: '/-brickmania-gridbreaker/', 
+});
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
