@@ -966,12 +966,12 @@ export class BrickManiaEngine {
       ctx.translate(ox, oy);
     }
 
-    // Pure deep black arcade background
-    ctx.fillStyle = '#050608';
+    // Deep arcade arena background with clear grid lines & frame
+    ctx.fillStyle = '#090C12';
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
     // Subtle precision grid guide
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let c = 0; c <= GRID_COLS; c++) {
@@ -986,8 +986,8 @@ export class BrickManiaEngine {
     }
     ctx.stroke();
 
-    // Thin arena border frame
-    ctx.strokeStyle = '#1E2430';
+    // Crisp arena border frame
+    ctx.strokeStyle = '#2A3142';
     ctx.lineWidth = 2;
     ctx.strokeRect(
       PLAYFIELD_MARGIN - 1,
