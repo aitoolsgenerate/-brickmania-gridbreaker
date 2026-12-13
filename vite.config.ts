@@ -4,16 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-const rootDir = path.dirname(fileURLToPath(import.meta.url));
-
-export default defineConfig(() => {
-  return {
-    base: '/-brickmania-gridbreaker/',
-    define: {
-      'process.env': {},
-    },
-    plugins: [
+export default defineConfig({
+  plugins: [react()],
+  base: '/-brickmania-gridbreaker/', // <-- Yeh line add ya update karein
+});
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
