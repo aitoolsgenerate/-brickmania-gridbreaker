@@ -1,0 +1,6 @@
+{
+  "name": "Brick Mania - Grid Breaker",
+  "description": "A retro-modern HTML5 Canvas Brick Breaker arcade game featuring 20+ dense grid levels, special bricks, power-ups, and responsive mobile touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
